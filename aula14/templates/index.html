@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Estudante</title>
+</head>
+<body>
+    <h1 style="text-align: cente;">Crud estudantes</h1>
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <a href="/add">Adicionar estudante</a>
+            </div>
+            <div class="col-xs-12">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Idade</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                        <tbody>
+                            {% for e in estudantes %}
+                            <tr>
+                                <td>{{e.nome}}</td>
+                                <td>{{e.idade}}</td>
+                                <td>
+                                    <a href="/edit/{{e.id}}">Editar</a>
+                                    <a href="/delete/{{e.id}}">Excluir</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
